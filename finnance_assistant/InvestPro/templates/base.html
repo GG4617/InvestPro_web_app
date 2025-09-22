@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestPro</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #EAF6FF, #A9D9FF);
+        }
+        
+        header {
+            background-color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+        }
+        
+        .company-name img {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        
+        nav ul li {
+            margin-right: 30px;
+        }
+        
+        nav ul li a {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        nav ul li a:hover {
+            color: #2C3E50;
+        }
+        
+        .main-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .content-text {
+            max-width: 500px;
+        }
+        
+        .content-text h1 {
+            color: #2C3E50;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .content-text p {
+            color: #7F8C8D;
+            line-height: 1.6;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .content-image {
+            width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="company-name">
+            <img src="{% static 'images/Logo.png' %}" alt="InvestPro Logo">
+            InvestPro
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'Dashboard' %}">Dashboard</a></li>
+                <li><a href="{% url 'Chatbot' %}">Chatbot</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'Logout' %}">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'Login' %}">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+    <div class="main-content">
+        <div class="content-text">
+            <h1>InvestPro</h1>
+            <p>"Invest Pro is your all-in-one financial assistant, leveraging AI to provide personalized investment strategies, budget management, and financial planning. Make smart decisions with real-time insights and tailored advice."</p>
+        </div>
+        <img src="{% static 'images/Finance.png' %}" alt="InvestPro Logo" class="content-image">
+
+    </div>
+</body>
+</html>

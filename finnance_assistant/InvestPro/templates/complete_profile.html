@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile</title>
+    <style>
+        body {
+            font-family: 'Century Gothic', sans-serif;
+            background-color: #F4F4F4;
+        }
+
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .currency-symbol {
+            display: inline-block;
+            margin-right: 5px;
+            font-size: 1.2rem;
+        }
+
+        .submit-btn {
+            background-color: #1A73E8;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+    <script>
+        // Function to update the currency symbol
+        function updateCurrencySymbol() {
+            const currencyDropdown = document.getElementById("preferred_currency");
+            const currencySymbolSpan = document.getElementById("currency_symbol");
+
+            const currencySymbols = {
+                'USD': '$',
+                'EUR': '€',
+                'GBP': '£',
+                'INR': '₹',
+                'AUD': 'A$'
+            };
+
+            const selectedCurrency = currencyDropdown.value;
+            currencySymbolSpan.textContent = currencySymbols[selectedCurrency] || '$';
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Initialize the currency symbol on page load
+            updateCurrencySymbol();
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h1>Complete Your Profile</h1>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <label for="full_name">Full Name:</label>
+                <input type="text" name="full_name" id="full_name" placeholder="Enter your full name" required>
+
+                <label for="phone_number">Phone Number:</label>
+                <input type="tel" name="phone_number" id="phone_number" placeholder="Enter your phone number" required>
+
+                <label for="preferred_currency">Preferred Currency:</label>
+                <select name="preferred_currency" id="preferred_currency" required onchange="updateCurrencySymbol()">
+                    <option value="" disabled selected>Select your preferred currency</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="INR">INR</option>
+                    <option value="AUD">AUD</option>
+                </select>
+
+                <label for="monthly_income">Monthly Income:</label>
+                <span id="currency_symbol" class="currency-symbol"></span>
+                <input type="number" name="monthly_income" id="monthly_income" placeholder="Enter your monthly income" min="0" step="0.01" required>
+
+                <label for="monthly_expenses">Monthly Expenses:</label>
+                <span id="currency_symbol" class="currency-symbol"></span>
+                <input type="number" name="monthly_expenses" id="monthly_expenses" placeholder="Enter your monthly expenses" min="0" step="0.01" required>
+
+                <label for="savings">Savings:</label>
+                <span id="currency_symbol" class="currency-symbol"></span>
+                <input type="number" name="savings" id="savings" placeholder="Enter your total savings" min="0" step="0.01" required>
+
+                <label for="stock_name">Stock Name:</label>
+                <input type="text" name="stock_name" id="stock_name" placeholder="Enter stock name" required>
+
+                <label for="stock_quantity">Stock Quantity:</label>
+                <input type="number" name="stock_quantity" id="stock_quantity" placeholder="Enter quantity" min="0" required>
+
+                <label for="mutual_fund_name">Mutual Fund Name:</label>
+                <input type="text" name="mutual_fund_name" id="mutual_fund_name" placeholder="Enter mutual fund name" required>
+
+                <label for="mutual_fund_quantity">Mutual Fund Quantity:</label>
+                <input type="number" name="mutual_fund_quantity" id="mutual_fund_quantity" placeholder="Enter quantity" min="0" required>
+
+                <label for="profile_picture">Upload Profile Picture:</label>
+                <input type="file" name="profile_picture" id="profile_picture" accept="image/*">
+
+                <input type="submit" value="Submit" class="submit-btn">
+            </form>
+        </div>
+    </div>
+</body>
+</html>

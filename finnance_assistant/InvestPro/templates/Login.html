@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestPro - Login</title>
+    <style>
+        body {
+            font-family: 'Century Gothic', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #EAF6FF, #A9D9FF);
+        }
+
+        /* Navbar styles */
+        header {
+            width: 100%;
+            background-color: #1A73E8; /* Darker blue for navbar */
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .navbar ul li {
+            margin-right: 30px;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .navbar ul li a:hover {
+            color: #FFD700; /* Gold color hover effect */
+        }
+
+        /* Centering the login form */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding-top: 80px; /* Adjusted for fixed header */
+            background-color: #EBF8FF; /* Light blue background */
+        }
+
+        .login-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1A73E8; /* Dark blue color for title */
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 18px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+
+        input[type="submit"] {
+            background-color: #1A73E8; /* Dark blue button */
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 10px;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0C5DCC; /* Slightly darker blue on hover */
+        }
+
+        .message {
+            margin-top: 20px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <ul>
+                <li><a href="{% url 'base' %}">Home</a></li>
+                <li><a href="{% url 'Login' %}">Login</a></li>
+                <li><a href="{% url 'Signup' %}">Signup</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Login</h1>
+            {% for msg in messages %}
+            <h2 class="{% if msg.tags %}{{ msg.tags }}{% endif %}">{{ msg }}</h2>
+            {% endfor %}
+            <form method="POST">
+                {% csrf_token %}
+                <input type="text" name="un" placeholder="Enter username" required/>
+                <br>
+                <input type="password" name="pw" placeholder="Enter password" required/>
+                <br>
+                <input type="submit" value="Login"/>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>
